@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-    parseDocumentPropertiesXml,
-    parseUdfCommentsXml,
-    parseUdfContentXml,
-    XmlDocumentAdapter,
-    XmlNodeLike,
-} from './udf-parser';
+import { parseDocumentPropertiesXml, parseUdfCommentsXml, parseUdfContentXml, XmlDocumentAdapter, XmlNodeLike } from './udf-parser';
 
 function createNodeXmlAdapter(): XmlDocumentAdapter {
     return (xml: string): XmlNodeLike => {

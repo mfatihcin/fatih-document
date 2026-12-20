@@ -1,27 +1,4 @@
-import {
-    BarcodeNode,
-    CommentNode,
-    DocumentBlock,
-    DocumentMarginsPt,
-    DocumentModel,
-    DocumentPageSetup,
-    DocumentPropertiesMeta,
-    DocumentStyleDef,
-    FieldNode,
-    FooterPageNumberConfig,
-    FooterSection,
-    ImageNode,
-    InlineNode,
-    PageBreakNode,
-    ParagraphAlignment,
-    ParagraphNode,
-    ParagraphSpacing,
-    TableCellNode,
-    TableNode,
-    TableRowNode,
-    TabNode,
-    TextRunNode,
-} from './document.types';
+import { BarcodeNode, CommentNode, DocumentBlock, DocumentMarginsPt, DocumentModel, DocumentPageSetup, DocumentPropertiesMeta, DocumentStyleDef, FieldNode, FooterPageNumberConfig, FooterSection, ImageNode, InlineNode, PageBreakNode, ParagraphAlignment, ParagraphNode, ParagraphSpacing, TableCellNode, TableNode, TableRowNode, TabNode, TextRunNode } from './document.types';
 
 export interface XmlNodeLike {
     readonly tagName: string;

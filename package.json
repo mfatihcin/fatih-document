@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "sort-imports": "node scripts/sort-imports.mjs projects",
+    "sort-imports:dry": "node scripts/sort-imports.mjs projects --dry-run"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
