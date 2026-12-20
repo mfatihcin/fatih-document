@@ -1,5 +1,80 @@
 <div class="fd-workspace">
-    <div class="fd-page fd-page--a4" contenteditable="true" role="textbox" aria-multiline="true">
-        <p>Buraya yazınız.</p>
+  @if (signatureInfo(); as sig) {
+    <div class="fd-signature-banner" [attr.data-signed]="sig.signed">
+      @if (sig.signed) {
+        <span>Elektronik İmzalı ({{ sig.signerName ?? sig.fileName ?? 'sign.sgn' }})</span>
+      } @else {
+        <span>İmzasız Belge</span>
+      }
     </div>
+  }
+
+  @if (document(); as doc) {
+    <div class="fd-layout">
+      <article
+        class="fd-page"
+        [attr.data-page-size]="doc.pageSetup?.pageSize ?? 'a4'"
+        [attr.data-orientation]="doc.pageSetup?.orientation ?? 'portrait'"
+        [attr.data-web-id]="doc.webId ?? null"
+      >
+        @if (doc.header?.length) {
+          <header class="fd-header">
+            <fd-block-renderer
+              [blocks]="doc.header!"
+              [rawText]="doc.rawText"
+              [styles]="doc.styles"
+              [assets]="doc.assets"
+            />
+          </header>
+        }
+
+        <main class="fd-body">
+          <fd-block-renderer
+            [blocks]="doc.body"
+            [rawText]="doc.rawText"
+            [styles]="doc.styles"
+            [assets]="doc.assets"
+          />
+        </main>
+
+        @if (doc.footer?.blocks?.length || doc.footer?.pageNumber) {
+          <footer class="fd-footer">
+            @if (doc.footer?.blocks?.length) {
+              <fd-block-renderer
+                [blocks]="doc.footer!.blocks"
+                [rawText]="doc.rawText"
+                [styles]="doc.styles"
+                [assets]="doc.assets"
+              />
+            }
+            @if (doc.footer?.pageNumber; as pageNum) {
+              <div class="fd-page-number">{{ formatPageNumber(pageNum) }}</div>
+            }
+          </footer>
+        }
+      </article>
+
+      @if (doc.comments?.length) {
+        <aside class="fd-comments-rail" aria-label="Yorumlar">
+          @for (comment of doc.comments!; track comment.index) {
+            <div class="fd-comment-card" [attr.data-comment-type]="comment.type">
+              <div class="fd-comment-meta">
+                <span class="fd-comment-author">{{ comment.author ?? 'Kullanıcı' }}</span>
+              </div>
+              <fd-block-renderer
+                [blocks]="comment.blocks"
+                [rawText]="doc.rawText"
+                [styles]="doc.styles"
+                [assets]="doc.assets"
+              />
+            </div>
+          }
+        </aside>
+      }
+    </div>
+  } @else {
+    <div class="fd-page" data-page-size="a4" data-orientation="portrait">
+      <p class="fd-paragraph" data-align="left">Belge yüklenmedi.</p>
+    </div>
+  }
 </div>

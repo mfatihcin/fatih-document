@@ -1,0 +1,116 @@
+@for (block of blocks(); track $index) {
+  @switch (block.kind) {
+    @case ('paragraph') {
+      <p
+        class="fd-paragraph"
+        [attr.data-align]="block.alignment ?? 'left'"
+        [attr.data-style-ref]="block.styleRef ?? null"
+      >
+        @for (inline of block.children; track $index) {
+          @switch (inline.kind) {
+            @case ('text') {
+              @if (getSafeUrl(inline.urlLinkData); as safeUrl) {
+                <a
+                  class="fd-link"
+                  [href]="safeUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.data-bold]="isBold(inline, block.styleRef) || null"
+                  [attr.data-italic]="isItalic(inline, block.styleRef) || null"
+                  [attr.data-underline]="inline.underline || null"
+                >
+                  {{ getInlineText(inline) }}
+                </a>
+              } @else {
+                <span
+                  class="fd-run"
+                  [attr.data-bold]="isBold(inline, block.styleRef) || null"
+                  [attr.data-italic]="isItalic(inline, block.styleRef) || null"
+                  [attr.data-underline]="inline.underline || null"
+                  [attr.data-style-ref]="inline.styleRef ?? null"
+                >
+                  {{ getInlineText(inline) }}
+                </span>
+              }
+            }
+            @case ('tab') {
+              <span class="fd-tab" aria-hidden="true">&#9;</span>
+            }
+            @case ('field') {
+              <span
+                class="fd-field"
+                [attr.data-field-name]="inline.fieldName"
+                [attr.data-field-type]="inline.fieldType ?? null"
+                [attr.data-space]="inline.isSpace || null"
+              >
+                {{ getInlineText(inline) || inline.fieldName }}
+              </span>
+            }
+            @case ('image') {
+              @if (assets()[inline.assetId]; as src) {
+                <img
+                  class="fd-image"
+                  [src]="src"
+                  [attr.width]="inline.widthPt"
+                  [attr.height]="inline.heightPt"
+                  alt=""
+                />
+              }
+            }
+            @case ('barcode') {
+              <span class="fd-barcode" [attr.data-barcode]="inline.barcodeData">
+                {{ inline.barcodeData }}
+              </span>
+            }
+          }
+        }
+      </p>
+    }
+    @case ('table') {
+      <table
+        class="fd-table"
+        [attr.data-table-name]="block.tableName ?? null"
+        [attr.data-border-ref]="block.borderRef ?? null"
+      >
+        <tbody>
+          @for (row of block.rows; track $index) {
+            <tr class="fd-table-row" [attr.data-row-type]="row.rowType ?? null">
+              @for (cell of row.cells; track $index) {
+                <td class="fd-table-cell" [attr.data-border-ref]="cell.borderRef ?? null">
+                  <fd-block-renderer
+                    [blocks]="cell.blocks"
+                    [rawText]="rawText()"
+                    [styles]="styles()"
+                    [assets]="assets()"
+                  />
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+    @case ('page-break') {
+      <div class="fd-page-break" role="separator" aria-label="Sayfa sonu">
+        @if (block.blocks.length > 0) {
+          <fd-block-renderer
+            [blocks]="block.blocks"
+            [rawText]="rawText()"
+            [styles]="styles()"
+            [assets]="assets()"
+          />
+        }
+      </div>
+    }
+    @case ('comment') {
+      <aside class="fd-comment-inline" [attr.data-comment-index]="block.index">
+        <fd-block-renderer
+          [blocks]="block.blocks"
+          [rawText]="rawText()"
+          [styles]="styles()"
+          [assets]="assets()"
+        />
+      </aside>
+    }
+  }
+}
