@@ -1,0 +1,21 @@
+.fd-workspace {
+    display: block;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f3f4f6;
+    color: #111827;
+    padding: 16px;
+}
+
+.fd-page {
+    box-sizing: border-box;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    padding: 48px;
+    min-height: 400px;
+}
+
+.fd-page--a4 {
+    max-width: 210mm;
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": "5aa33922-5fc3-4a96-989f-131f8af3ab7d"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "fatih-document": {
+      "projectType": "library",
+      "root": "projects/fatih-document",
+      "sourceRoot": "projects/fatih-document",
+      "prefix": "fd",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/fatih-document/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/fatih-document/tsconfig.spec.json"
+          }
+        }
+      }
+    }
+  }
+}
