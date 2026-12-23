@@ -93,7 +93,7 @@ export class FatihDocument {
       return;
     }
 
-    let next = current;
+    let next;
     switch (cmd) {
       case 'bold':
       case 'italic':
