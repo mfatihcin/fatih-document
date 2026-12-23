@@ -1,0 +1,209 @@
+.fd-chrome {
+  --fd-frame: #1f4e79;
+  --fd-ribbon-top: #cfe2f3;
+  --fd-ribbon-bottom: #b5d7e8;
+  --fd-border: #749dc9;
+  --fd-group-border: #a3c1e2;
+  --fd-title: #1e3a5f;
+  --fd-hover-bg: #e4eff5;
+  --fd-hover-border: #a3c5e8;
+  --fd-text: #0d1b2a;
+
+  font-family: 'Tahoma', Arial, sans-serif;
+  font-size: 11px;
+  color: var(--fd-text);
+  background: linear-gradient(180deg, var(--fd-ribbon-top) 0%, var(--fd-ribbon-bottom) 100%);
+  border-bottom: 1px solid var(--fd-border);
+  user-select: none;
+}
+
+.fd-qat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 8px;
+  background: linear-gradient(180deg, #dce9f7 0%, #c6dbf0 100%);
+  border-bottom: 1px solid var(--fd-group-border);
+}
+
+.fd-qat {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.fd-qat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.fd-qat-btn:hover:not(:disabled) {
+  background-color: var(--fd-hover-bg);
+  border-color: var(--fd-hover-border);
+}
+
+.fd-qat-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fd-qat-sep {
+  width: 1px;
+  height: 16px;
+  background-color: var(--fd-group-border);
+  margin: 0 4px;
+}
+
+.fd-qat-search-input {
+  border: 1px solid var(--fd-border);
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-size: 11px;
+  width: 150px;
+  background-color: #ffffff;
+}
+
+.fd-tabstrip {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 3px 8px 0;
+}
+
+.fd-app-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2b6cb0 0%, var(--fd-frame) 100%);
+  color: #ffffff;
+  border: 1px solid var(--fd-frame);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  padding: 3px 10px;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+
+.fd-ribbon-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--fd-title);
+  cursor: pointer;
+}
+
+.fd-ribbon-tab:hover {
+  background-color: var(--fd-hover-bg);
+  border-color: var(--fd-hover-border);
+}
+
+.fd-ribbon-tab[data-active='true'] {
+  background: linear-gradient(180deg, #ffffff 0%, #e7f0fa 100%);
+  border-color: var(--fd-border);
+  font-weight: 700;
+}
+
+.fd-ribbon-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #eef5fc 0%, #d8e7f5 100%);
+  border-top: 1px solid var(--fd-border);
+  border-bottom: 1px solid var(--fd-border);
+}
+
+.fd-ribbon-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 8px;
+  border-right: 1px solid var(--fd-group-border);
+}
+
+.fd-ribbon-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.fd-ribbon-group-title {
+  text-align: center;
+  font-size: 10px;
+  color: var(--fd-title);
+  margin-top: 3px;
+}
+
+.fd-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 11px;
+  color: var(--fd-text);
+  cursor: pointer;
+}
+
+.fd-tool-btn:hover:not(:disabled) {
+  background-color: var(--fd-hover-bg);
+  border-color: var(--fd-hover-border);
+}
+
+.fd-tool-btn--bold {
+  font-weight: 700;
+}
+
+.fd-tool-btn--italic {
+  font-style: italic;
+}
+
+.fd-tool-btn--underline {
+  text-decoration: underline;
+}
+
+.fd-tool-select {
+  background-color: #ffffff;
+  border: 1px solid var(--fd-border);
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 11px;
+  color: var(--fd-text);
+}
+
+.fd-ruler {
+  background-color: #e9e9e9;
+  border-bottom: 1px solid #aaaaaa;
+  padding: 2px 0;
+  text-align: center;
+  font-size: 10px;
+  color: #334155;
+}
+
+.fd-ruler-track {
+  max-width: 210mm;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-left: 1px solid #aaaaaa;
+  border-right: 1px solid #aaaaaa;
+}
+
+@media print {
+  .fd-chrome {
+    display: none;
+  }
+}

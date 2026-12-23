@@ -1,4 +1,12 @@
 <div class="fd-workspace">
+  @if (editable()) {
+    <fd-editor-toolbar
+      [canUndo]="canUndo()"
+      [canRedo]="canRedo()"
+      (command)="onToolbarCommand($event)"
+    />
+  }
+
   @if (signatureInfo(); as sig) {
     <div class="fd-signature-banner" [attr.data-signed]="sig.signed">
       @if (sig.signed) {
@@ -9,7 +17,7 @@
     </div>
   }
 
-  @if (document(); as doc) {
+  @if (activeDocument(); as doc) {
     <div class="fd-layout">
       <article
         class="fd-page"
@@ -28,7 +36,13 @@
           </header>
         }
 
-        <main class="fd-body">
+        <main
+          class="fd-body"
+          [attr.contenteditable]="editable() ? 'true' : null"
+          [attr.role]="editable() ? 'textbox' : null"
+          [attr.aria-multiline]="editable() ? 'true' : null"
+          (input)="onBodyInput($event)"
+        >
           <fd-block-renderer
             [blocks]="doc.body"
             [rawText]="doc.rawText"

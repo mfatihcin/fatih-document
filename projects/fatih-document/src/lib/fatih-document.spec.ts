@@ -118,4 +118,48 @@ describe('FatihDocument', () => {
     expect(el.querySelector('.fd-signature-banner')?.textContent).toContain('Elektronik İmzalı (Fatih)');
     expect(el.querySelector('.fd-comment-author')?.textContent?.trim()).toBe('MC');
   });
+
+  it('connects EditorToolbar commands to editor-engine when editable', async () => {
+    const model = parseUdfContentXml(SAMPLE_UDF_XML);
+    fixture.componentRef.setInput('document', model);
+    fixture.componentRef.setInput('editable', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const alignCenterBtn = el.querySelector('button[title="Ortala"]') as HTMLButtonElement;
+    alignCenterBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const firstBodyPara = el.querySelector('.fd-body .fd-paragraph');
+    expect(firstBodyPara?.getAttribute('data-align')).toBe('center');
+
+    const undoBtn = el.querySelector('button[title="Geri Al"]') as HTMLButtonElement;
+    undoBtn.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(firstBodyPara?.getAttribute('data-align')).toBe('left');
+  });
+
+  it('enables contenteditable on fd-body and emits stateChange on input when editable', async () => {
+    const model = parseUdfContentXml(SAMPLE_UDF_XML);
+    fixture.componentRef.setInput('document', model);
+    fixture.componentRef.setInput('editable', true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const emitted: string[] = [];
+    component.stateChange.subscribe((s) => emitted.push(s.document.rawText));
+
+    const bodyEl = (fixture.nativeElement as HTMLElement).querySelector('.fd-body') as HTMLElement;
+    expect(bodyEl.getAttribute('contenteditable')).toBe('true');
+
+    bodyEl.textContent = 'Yeni Metin';
+    bodyEl.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(emitted).toEqual(['Yeni Metin']);
+  });
 });
