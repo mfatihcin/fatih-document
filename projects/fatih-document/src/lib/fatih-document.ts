@@ -51,7 +51,9 @@ export class FatihDocument {
   readonly stateChange = output<EditorState>();
 
   protected readonly editorState = signal<EditorState | null>(null);
-  protected readonly activeDocument = computed(() => this.editorState()?.document ?? this.document());
+  protected readonly activeDocument = computed(
+    () => this.editorState()?.document ?? this.document(),
+  );
   protected readonly canUndo = computed(() => (this.editorState()?.undoStack.length ?? 0) > 0);
   protected readonly canRedo = computed(() => (this.editorState()?.redoStack.length ?? 0) > 0);
 
@@ -128,7 +130,11 @@ export class FatihDocument {
     }
   }
 
-  protected formatPageNumber(config: FooterPageNumberConfig, pageNumber = 1, totalPages = 1): string {
+  protected formatPageNumber(
+    config: FooterPageNumberConfig,
+    pageNumber = 1,
+    totalPages = 1,
+  ): string {
     const prefix = config.prefix ?? '';
     const separator = config.separator ?? ' / ';
     return `${prefix}${pageNumber}${separator}${totalPages}`;

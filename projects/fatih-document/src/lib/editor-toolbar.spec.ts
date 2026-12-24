@@ -17,7 +17,9 @@ describe('EditorToolbar', () => {
 
   it('renders UYAP-style QAT, Ribbon tabs, and ruler', () => {
     const el = fixture.nativeElement as HTMLElement;
-    const tabs = Array.from(el.querySelectorAll('.fd-ribbon-tab')).map((b) => b.textContent?.trim());
+    const tabs = Array.from(el.querySelectorAll('.fd-ribbon-tab')).map((b) =>
+      b.textContent?.trim(),
+    );
     expect(tabs).toEqual(['Giriş', 'Ekle', 'Sayfa Düzeni', 'Görünüm']);
     expect(el.querySelector('.fd-qat-row')).toBeTruthy();
     expect(el.querySelector('.fd-ruler')).toBeTruthy();

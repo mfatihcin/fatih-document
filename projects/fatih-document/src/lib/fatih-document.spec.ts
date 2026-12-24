@@ -104,7 +104,12 @@ describe('FatihDocument', () => {
           startOffset: 9,
           endOffset: 16,
           author: 'MC',
-          blocks: [{ kind: 'paragraph' as const, children: [{ kind: 'text' as const, startOffset: 9, length: 7 }] }],
+          blocks: [
+            {
+              kind: 'paragraph' as const,
+              children: [{ kind: 'text' as const, startOffset: 9, length: 7 }],
+            },
+          ],
         },
       ],
     };
@@ -115,7 +120,9 @@ describe('FatihDocument', () => {
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('.fd-signature-banner')?.textContent).toContain('Elektronik İmzalı (Fatih)');
+    expect(el.querySelector('.fd-signature-banner')?.textContent).toContain(
+      'Elektronik İmzalı (Fatih)',
+    );
     expect(el.querySelector('.fd-comment-author')?.textContent?.trim()).toBe('MC');
   });
 

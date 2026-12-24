@@ -22,9 +22,15 @@
       </button>
       <span class="fd-qat-sep" aria-hidden="true"></span>
       <button type="button" class="fd-qat-btn" title="Aç" (click)="emitCommand('open')">📂</button>
-      <button type="button" class="fd-qat-btn" title="Kaydet" (click)="emitCommand('save')">💾</button>
-      <button type="button" class="fd-qat-btn" title="Yazdır" (click)="emitCommand('print')">🖨</button>
-      <button type="button" class="fd-qat-btn" title="İmzala" (click)="emitCommand('sign')">🔏</button>
+      <button type="button" class="fd-qat-btn" title="Kaydet" (click)="emitCommand('save')">
+        💾
+      </button>
+      <button type="button" class="fd-qat-btn" title="Yazdır" (click)="emitCommand('print')">
+        🖨
+      </button>
+      <button type="button" class="fd-qat-btn" title="İmzala" (click)="emitCommand('sign')">
+        🔏
+      </button>
     </div>
     <div class="fd-qat-search">
       <input type="text" class="fd-qat-search-input" aria-label="Ara" placeholder="Ara" />
@@ -33,7 +39,9 @@
 
   <!-- Sekme Şeridi -->
   <div class="fd-tabstrip" role="tablist" aria-label="Ribbon sekmeleri">
-    <button type="button" class="fd-app-logo" title="Dosya" (click)="emitCommand('new')">UDE</button>
+    <button type="button" class="fd-app-logo" title="Dosya" (click)="emitCommand('new')">
+      UDE
+    </button>
     @for (tab of tabs; track tab.id) {
       <button
         type="button"
@@ -54,38 +62,106 @@
       @case ('giris') {
         <div class="fd-ribbon-group">
           <div class="fd-ribbon-controls">
-            <button type="button" class="fd-tool-btn" title="Yapıştır" (click)="emitCommand('paste')">Yapıştır</button>
-            <button type="button" class="fd-tool-btn" title="Kes" (click)="emitCommand('cut')">Kes</button>
-            <button type="button" class="fd-tool-btn" title="Kopyala" (click)="emitCommand('copy')">Kopyala</button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="Yapıştır"
+              (click)="emitCommand('paste')"
+            >
+              Yapıştır
+            </button>
+            <button type="button" class="fd-tool-btn" title="Kes" (click)="emitCommand('cut')">
+              Kes
+            </button>
+            <button type="button" class="fd-tool-btn" title="Kopyala" (click)="emitCommand('copy')">
+              Kopyala
+            </button>
           </div>
           <div class="fd-ribbon-group-title">Pano</div>
         </div>
 
         <div class="fd-ribbon-group">
           <div class="fd-ribbon-controls">
-            <select class="fd-tool-select" aria-label="Yazı tipi" (change)="onFontFamilyChange($event)">
+            <select
+              class="fd-tool-select"
+              aria-label="Yazı tipi"
+              (change)="onFontFamilyChange($event)"
+            >
               @for (family of fontFamilies(); track family) {
                 <option [value]="family">{{ family }}</option>
               }
             </select>
-            <select class="fd-tool-select" aria-label="Yazı boyutu" (change)="onFontSizeChange($event)">
+            <select
+              class="fd-tool-select"
+              aria-label="Yazı boyutu"
+              (change)="onFontSizeChange($event)"
+            >
               @for (size of fontSizes(); track size) {
                 <option [value]="size" [selected]="size === 12">{{ size }}</option>
               }
             </select>
-            <button type="button" class="fd-tool-btn fd-tool-btn--bold" title="Kalın" (click)="emitCommand('bold')">K</button>
-            <button type="button" class="fd-tool-btn fd-tool-btn--italic" title="İtalik" (click)="emitCommand('italic')">İ</button>
-            <button type="button" class="fd-tool-btn fd-tool-btn--underline" title="Altı Çizili" (click)="emitCommand('underline')">A</button>
+            <button
+              type="button"
+              class="fd-tool-btn fd-tool-btn--bold"
+              title="Kalın"
+              (click)="emitCommand('bold')"
+            >
+              K
+            </button>
+            <button
+              type="button"
+              class="fd-tool-btn fd-tool-btn--italic"
+              title="İtalik"
+              (click)="emitCommand('italic')"
+            >
+              İ
+            </button>
+            <button
+              type="button"
+              class="fd-tool-btn fd-tool-btn--underline"
+              title="Altı Çizili"
+              (click)="emitCommand('underline')"
+            >
+              A
+            </button>
           </div>
           <div class="fd-ribbon-group-title">Yazı Tipi</div>
         </div>
 
         <div class="fd-ribbon-group">
           <div class="fd-ribbon-controls">
-            <button type="button" class="fd-tool-btn" title="Sola Hizala" (click)="emitCommand('align-left')">Sol</button>
-            <button type="button" class="fd-tool-btn" title="Ortala" (click)="emitCommand('align-center')">Orta</button>
-            <button type="button" class="fd-tool-btn" title="Sağa Hizala" (click)="emitCommand('align-right')">Sağ</button>
-            <button type="button" class="fd-tool-btn" title="İki Yana Yasla" (click)="emitCommand('align-justify')">Yasla</button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="Sola Hizala"
+              (click)="emitCommand('align-left')"
+            >
+              Sol
+            </button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="Ortala"
+              (click)="emitCommand('align-center')"
+            >
+              Orta
+            </button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="Sağa Hizala"
+              (click)="emitCommand('align-right')"
+            >
+              Sağ
+            </button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="İki Yana Yasla"
+              (click)="emitCommand('align-justify')"
+            >
+              Yasla
+            </button>
           </div>
           <div class="fd-ribbon-group-title">Paragraf</div>
         </div>
@@ -93,9 +169,30 @@
       @case ('ekle') {
         <div class="fd-ribbon-group">
           <div class="fd-ribbon-controls">
-            <button type="button" class="fd-tool-btn" title="Tablo Ekle" (click)="emitCommand('insert-table')">Tablo</button>
-            <button type="button" class="fd-tool-btn" title="Sayfa Sonu" (click)="emitCommand('insert-page-break')">Sayfa Sonu</button>
-            <button type="button" class="fd-tool-btn" title="Yorum Ekle" (click)="emitCommand('insert-comment')">Yorum</button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="Tablo Ekle"
+              (click)="emitCommand('insert-table')"
+            >
+              Tablo
+            </button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="Sayfa Sonu"
+              (click)="emitCommand('insert-page-break')"
+            >
+              Sayfa Sonu
+            </button>
+            <button
+              type="button"
+              class="fd-tool-btn"
+              title="Yorum Ekle"
+              (click)="emitCommand('insert-comment')"
+            >
+              Yorum
+            </button>
           </div>
           <div class="fd-ribbon-group-title">Ekle</div>
         </div>
@@ -103,7 +200,9 @@
       @case ('sayfa-duzeni') {
         <div class="fd-ribbon-group">
           <div class="fd-ribbon-controls">
-            <button type="button" class="fd-tool-btn" title="Yazdır" (click)="emitCommand('print')">Yazdır</button>
+            <button type="button" class="fd-tool-btn" title="Yazdır" (click)="emitCommand('print')">
+              Yazdır
+            </button>
           </div>
           <div class="fd-ribbon-group-title">Sayfa Yapısı</div>
         </div>
@@ -121,6 +220,8 @@
 
   <!-- Cetvel -->
   <div class="fd-ruler" aria-hidden="true">
-    <div class="fd-ruler-track">1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 12 · 13 · 14 · 15 · 16 · 17</div>
+    <div class="fd-ruler-track">
+      1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 12 · 13 · 14 · 15 · 16 · 17
+    </div>
   </div>
 </div>

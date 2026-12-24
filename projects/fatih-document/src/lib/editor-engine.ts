@@ -27,7 +27,11 @@ export function createEditorState(document: DocumentModel): EditorState {
   };
 }
 
-function pushUndo(state: EditorState, nextDocument: DocumentModel, nextSelection: EditorSelection): EditorState {
+function pushUndo(
+  state: EditorState,
+  nextDocument: DocumentModel,
+  nextSelection: EditorSelection,
+): EditorState {
   return {
     document: nextDocument,
     redoStack: [],
@@ -132,9 +136,10 @@ export function toggleTextFormat(
         return node;
       }
       const nodeEnd = node.startOffset + node.length;
-      const overlaps = start === end
-        ? start >= node.startOffset && start <= nodeEnd
-        : node.startOffset < end && nodeEnd > start;
+      const overlaps =
+        start === end
+          ? start >= node.startOffset && start <= nodeEnd
+          : node.startOffset < end && nodeEnd > start;
       if (!overlaps) {
         return node;
       }

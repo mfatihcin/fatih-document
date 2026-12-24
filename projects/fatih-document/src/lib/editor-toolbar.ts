@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 
 export type ToolbarCommandId =
   | 'new'
@@ -42,7 +49,9 @@ export class EditorToolbar {
     'Tahoma',
     'Verdana',
   ]);
-  readonly fontSizes = input<readonly number[]>([8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72]);
+  readonly fontSizes = input<readonly number[]>([
+    8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72,
+  ]);
 
   readonly command = output<ToolbarCommandId>();
   readonly fontFamilyChange = output<string>();

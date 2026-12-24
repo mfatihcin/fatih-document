@@ -183,17 +183,18 @@ function serializeStyles(styles: Readonly<Record<string, DocumentStyleDef>>): st
     return '<styles />';
   }
   const items = entries
-    .map((s) =>
-      `<style${attrsToString({
-        name: s.name,
-        description: s.description,
-        family: s.fontFamily,
-        size: s.fontSizePt,
-        bold: s.bold,
-        italic: s.italic,
-        foreground: s.colorToken,
-        baseStyle: s.baseStyleRef,
-      })} />`,
+    .map(
+      (s) =>
+        `<style${attrsToString({
+          name: s.name,
+          description: s.description,
+          family: s.fontFamily,
+          size: s.fontSizePt,
+          bold: s.bold,
+          italic: s.italic,
+          foreground: s.colorToken,
+          baseStyle: s.baseStyleRef,
+        })} />`,
     )
     .join('');
   return `<styles>${items}</styles>`;

@@ -1,7 +1,16 @@
 import {
-  createSourceFile, ScriptKind, ScriptTarget, isImportDeclaration, isNamedImports,
-  isClassDeclaration, isCallExpression, isObjectLiteralExpression, isPropertyAssignment,
-  isArrayLiteralExpression, isIdentifier, isDecorator,
+  createSourceFile,
+  ScriptKind,
+  ScriptTarget,
+  isImportDeclaration,
+  isNamedImports,
+  isClassDeclaration,
+  isCallExpression,
+  isObjectLiteralExpression,
+  isPropertyAssignment,
+  isArrayLiteralExpression,
+  isIdentifier,
+  isDecorator,
 } from 'typescript';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
@@ -24,9 +33,13 @@ function walk(dir) {
 
 function sortKeyOf(sf, imp) {
   const clause = imp.importClause;
-  if (clause?.namedBindings && isNamedImports(clause.namedBindings) && clause.namedBindings.elements.length > 0) {
+  if (
+    clause?.namedBindings &&
+    isNamedImports(clause.namedBindings) &&
+    clause.namedBindings.elements.length > 0
+  ) {
     const sorted = [...clause.namedBindings.elements]
-      .map(m => m.getText(sf))
+      .map((m) => m.getText(sf))
       .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
     return sorted[0].toLocaleLowerCase('en');
   }
@@ -45,7 +58,7 @@ function sortNamedMembers(sf, imp) {
   const bindStart = bindings.getStart(sf) - impStart;
   const bindEnd = bindings.getEnd() - impStart;
   const sorted = [...bindings.elements]
-    .map(m => m.getText(sf))
+    .map((m) => m.getText(sf))
     .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
   const text = imp.getText(sf);
   return text.slice(0, bindStart) + `{ ${sorted.join(', ')} }` + text.slice(bindEnd);
@@ -56,7 +69,12 @@ function decoratorImportsEdits(sf) {
   for (const st of sf.statements) {
     if (!isClassDeclaration(st) || !st.modifiers) continue;
     for (const mod of st.modifiers) {
-      if (!isDecorator(mod) || !isCallExpression(mod.expression) || mod.expression.arguments.length !== 1) continue;
+      if (
+        !isDecorator(mod) ||
+        !isCallExpression(mod.expression) ||
+        mod.expression.arguments.length !== 1
+      )
+        continue;
       const arg = mod.expression.arguments[0];
       if (!isObjectLiteralExpression(arg)) continue;
       for (const prop of arg.properties) {
@@ -64,9 +82,9 @@ function decoratorImportsEdits(sf) {
         const arr = prop.initializer;
         if (!isArrayLiteralExpression(arr) || arr.elements.length <= 1) continue;
         if (!arr.elements.every(isIdentifier)) continue;
-        const current = arr.elements.map(e => e.getText(sf)).join(', ');
+        const current = arr.elements.map((e) => e.getText(sf)).join(', ');
         const sorted = [...arr.elements]
-          .map(e => e.getText(sf))
+          .map((e) => e.getText(sf))
           .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
           .join(', ');
         if (current === sorted) continue;
@@ -92,8 +110,10 @@ function transform(source) {
   }
   if (imports.length > 0) {
     const sortedImports = [...imports]
-      .sort((a, b) => sortKeyOf(sf, a).localeCompare(sortKeyOf(sf, b), 'en', { sensitivity: 'base' }))
-      .map(imp => sortNamedMembers(sf, imp));
+      .sort((a, b) =>
+        sortKeyOf(sf, a).localeCompare(sortKeyOf(sf, b), 'en', { sensitivity: 'base' }),
+      )
+      .map((imp) => sortNamedMembers(sf, imp));
     edits.push({
       // getFullStart() leading trivia'yi (öncesindeki yorumlar, boşluklar) da kapsar;
       // kullanılırsa ilk import'tan önceki yorum satırları sessizce silinir.
@@ -123,8 +143,13 @@ for (const file of walk(rootDir)) {
   const result = transform(source);
   if (result === null) continue;
   changedFiles++;
-  totalImports += createSourceFile('x.ts', result, ScriptTarget.Latest, true, ScriptKind.TS)
-    .statements.filter(isImportDeclaration).length;
+  totalImports += createSourceFile(
+    'x.ts',
+    result,
+    ScriptTarget.Latest,
+    true,
+    ScriptKind.TS,
+  ).statements.filter(isImportDeclaration).length;
   if (dryRun) {
     console.log(`[dry-run] ${relative(process.cwd(), file)}`);
   } else {
@@ -133,7 +158,9 @@ for (const file of walk(rootDir)) {
   }
 }
 
-console.log(`\n${dryRun ? 'DRY-RUN' : 'UPDATED'}: ${changedFiles} dosya, toplam ${totalImports} import.`);
+console.log(
+  `\n${dryRun ? 'DRY-RUN' : 'UPDATED'}: ${changedFiles} dosya, toplam ${totalImports} import.`,
+);
 if (dryRun && changedFiles > 0) {
   console.log('Gerçek uygulama için --dry-run olmadan tekrar çalıştırın.');
 }
