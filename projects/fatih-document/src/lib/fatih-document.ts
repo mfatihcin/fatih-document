@@ -1,5 +1,4 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   ViewEncapsulation,
   computed,
@@ -35,11 +34,9 @@ export interface SignatureInfo {
 }
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   imports: [BlockRenderer, EditorToolbar],
   selector: 'fd-fatih-document',
-  standalone: true,
   styleUrl: './fatih-document.css',
   templateUrl: './fatih-document.html',
 })

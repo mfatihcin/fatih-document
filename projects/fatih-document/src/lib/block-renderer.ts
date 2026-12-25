@@ -1,12 +1,10 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
+import { Component, ViewEncapsulation, input } from '@angular/core';
 import { resolveStyle, sanitizeUrl, sliceRawText } from './document-layout.helper';
 import { DocumentBlock, DocumentStyleDef, InlineNode } from './document.types';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   selector: 'fd-block-renderer',
-  standalone: true,
   templateUrl: './block-renderer.html',
 })
 export class BlockRenderer {

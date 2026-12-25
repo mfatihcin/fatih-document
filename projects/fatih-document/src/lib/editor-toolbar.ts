@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ViewEncapsulation,
-  input,
-  output,
-  signal,
-} from '@angular/core';
+import { Component, ViewEncapsulation, input, output, signal } from '@angular/core';
 
 export type ToolbarCommandId =
   | 'new'
@@ -32,10 +25,8 @@ export type ToolbarCommandId =
 export type RibbonTabId = 'giris' | 'ekle' | 'sayfa-duzeni' | 'gorunum';
 
 @Component({
-  changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   selector: 'fd-editor-toolbar',
-  standalone: true,
   styleUrl: './editor-toolbar.css',
   templateUrl: './editor-toolbar.html',
 })
