@@ -70,7 +70,7 @@ describe('FatihDocument', () => {
     const el = fixture.nativeElement as HTMLElement;
     const page = el.querySelector('.fd-page');
     expect(page?.getAttribute('data-page-size')).toBe('a4');
-    expect(page?.getAttribute('data-orientation')).toBe('portrait');
+    expect(page?.getAttribute('data-orientation')).toBe('landscape');
 
     expect(el.querySelector('.fd-header')?.textContent).toContain('Üstbilgi');
     expect(el.querySelector('.fd-footer')?.textContent).toContain('Altbilgi');

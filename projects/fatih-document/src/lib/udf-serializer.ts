@@ -59,12 +59,13 @@ function serializeInline(node: InlineNode, assets: Readonly<Record<string, strin
         italic: node.italic,
         underline: node.underline,
         urlLinkData: node.urlLinkData,
-        style: node.styleRef,
+        resolver: node.styleRef,
       })} />`;
     case 'tab':
       return `<tab${attrsToString({
         startOffset: node.startOffset,
         length: node.length,
+        resolver: node.styleRef,
       })} />`;
     case 'field':
       if (node.isSpace) {
@@ -78,8 +79,8 @@ function serializeInline(node: InlineNode, assets: Readonly<Record<string, strin
         length: node.length,
         fieldName: node.fieldName,
         fieldType: node.fieldType,
-        erasable: node.erasable,
-        style: node.styleRef,
+        isErasable: node.erasable,
+        resolver: node.styleRef,
       })} />`;
     case 'image':
       return `<image${attrsToString({
@@ -94,7 +95,7 @@ function serializeInline(node: InlineNode, assets: Readonly<Record<string, strin
         startOffset: node.startOffset,
         length: node.length,
         barcodeData: node.barcodeData,
-        style: node.styleRef,
+        resolver: node.styleRef,
       })} />`;
   }
 }
@@ -104,13 +105,13 @@ function serializeBlock(block: DocumentBlock, assets: Readonly<Record<string, st
     case 'paragraph': {
       const attrs = attrsToString({
         Alignment: alignmentToAttr(block.alignment),
-        style: block.styleRef,
+        resolver: block.styleRef,
         LeftIndent: block.spacing?.leftIndentPt,
         RightIndent: block.spacing?.rightIndentPt,
         Hanging: block.spacing?.hangingPt,
         LineSpacing: block.spacing?.lineSpacing,
         SpaceAbove: block.spacing?.spaceAbovePt,
-        SpaceBelow: block.spacing?.spaceBelowPt,
+        SpaceBelove: block.spacing?.spaceBelowPt,
       });
       const children = block.children.map((c) => serializeInline(c, assets)).join('');
       return `<paragraph${attrs}>${children}</paragraph>`;
@@ -165,8 +166,8 @@ function serializePageSetup(pageSetup?: DocumentPageSetup): string {
     return '';
   }
   const attrs = attrsToString({
-    mediaSizeName: pageSetup.pageSize === 'letter' ? '1' : '5',
-    paperOrientation: pageSetup.orientation === 'landscape' ? '1' : '2',
+    mediaSizeName: pageSetup.pageSize === 'letter' ? '3' : '1',
+    paperOrientation: pageSetup.orientation === 'landscape' ? '2' : '1',
     leftMargin: pageSetup.marginsPt.left,
     rightMargin: pageSetup.marginsPt.right,
     topMargin: pageSetup.marginsPt.top,
@@ -193,7 +194,7 @@ function serializeStyles(styles: Readonly<Record<string, DocumentStyleDef>>): st
           bold: s.bold,
           italic: s.italic,
           foreground: s.colorToken,
-          baseStyle: s.baseStyleRef,
+          resolver: s.baseStyleRef,
         })} />`,
     )
     .join('');

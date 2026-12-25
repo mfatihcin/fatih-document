@@ -235,7 +235,7 @@ function parsePageSetup(propertiesEl: XmlNodeLike | undefined): DocumentPageSetu
   }
 
   const mediaSizeName = pageFormat.attrs['mediaSizeName'];
-  const orientation = pageFormat.attrs['paperOrientation'] === '0' ? 'landscape' : 'portrait';
+  const orientation = pageFormat.attrs['paperOrientation'] === '2' ? 'landscape' : 'portrait';
 
   const marginsPt: DocumentMarginsPt = {
     bottom: toFloat(pageFormat.attrs['bottomMargin'], 42.52),
@@ -249,7 +249,7 @@ function parsePageSetup(propertiesEl: XmlNodeLike | undefined): DocumentPageSetu
     headerOffsetPt: toOptionalFloat(pageFormat.attrs['headerFOffset']),
     marginsPt,
     orientation,
-    pageSize: mediaSizeName === '0' ? 'letter' : 'a4',
+    pageSize: mediaSizeName === '3' ? 'letter' : 'a4',
   };
 }
 
